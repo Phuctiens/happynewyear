@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Beat Text</title>
+
+<style>
+body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #00ffcc;
+    font-family: Arial, sans-serif;
+}
+
+#text {
+    font-size: 50px;
+    transition: transform 0.1s, color 0.1s;
+}
+.beat {
+    transform: scale(1.3);
+    color: #ff2d2d;
+}
+</style>
+</head>
+
+<body>
+
+<div id="text">🎧 FEEL THE BEAT</div>
+
+<audio id="music" src="music.mp3" controls></audio>
+
+<script>
+const BPM = 120; // chỉnh theo nhạc
+const beatTime = 60000 / BPM;
+
+const text = document.getElementById("text");
+const music = document.getElementById("music");
+
+let beatInterval;
+
+music.onplay = () => {
+    beatInterval = setInterval(() => {
+        text.classList.add("beat");
+        setTimeout(() => text.classList.remove("beat"), 100);
+    }, beatTime);
+};
+
+music.onpause = () => clearInterval(beatInterval);
+</script>
+
+</body>
+</html>
